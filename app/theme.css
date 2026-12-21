@@ -1,0 +1,50 @@
+/* Identité Click Location 971 : noir pur et doré du logo. Partagé par la vitrine et l'application. */
+:root {
+  color-scheme: dark;
+  --gold: #f0cc42; --gold-soft: #f7df85; --ivory: #f6f0df; --smoke: #b3a98f; --card: #0f0c05; --line: #322a14; --line-strong: #5d4f26;
+  --p-bg: #000; --p-surface: #1c170b; --p-ink: var(--ivory); --p-muted: var(--smoke); --p-accent: var(--gold); --p-accent-ink: #000;
+  --ok: #9fd68b; --ok-bg: #14240e; --ok-line: #2f5222; --bad: #ff9d85; --bad-bg: #2e110a; --bad-line: #6b2a1b; --warn: #f7df85; --warn-bg: #2a2208;
+  /* Jost reprend les lettres du cercle du logo ; Bodoni Moda, celles du monogramme, ne sert qu'aux prix. */
+  --font-text: var(--jost), "Futura", system-ui, sans-serif; --font-display: var(--font-text); --font-figure: var(--bodoni), "Didot", Georgia, serif;
+  --r: 4px; --r-lg: 8px;
+  /* Gris chauds de la vitrine : le noir pur y laisse place à du graphite, l'or reste la seule couleur. */
+  --ink-0: #0b0a09; --ink-1: #141311; --ink-2: #1c1a17; --ink-3: #2a2824; --steel: #aca89c;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: #000; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 96px; }
+body { margin: 0; background: #000; color: var(--ivory); font: 400 18px/1.5 var(--font-text); -webkit-font-smoothing: antialiased; }
+img, svg { max-width: 100%; }
+h1, h2, h3 { font-weight: 500; text-wrap: balance; }
+a, button, summary, label { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+::selection { background: var(--gold); color: #000; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.brand { display: inline-flex; align-items: center; gap: 14px; color: var(--gold); font-size: 15px; font-weight: 400; letter-spacing: .26em; text-transform: uppercase; line-height: 1.1; text-decoration: none; white-space: nowrap; }
+.brand img { display: block; width: 56px; height: 56px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 12px 28px; border: 1.5px solid transparent; border-radius: 999px; background: none; color: inherit; font: 500 18px/1.2 var(--font-text); text-align: center; text-decoration: none; cursor: pointer; transition: background-color .16s, border-color .16s, color .16s; }
+.btn--primary { border-color: var(--gold); background: var(--gold); color: #000; }
+.btn--primary:hover:not(:disabled) { border-color: var(--gold-soft); background: var(--gold-soft); }
+.btn--secondary { border-color: var(--line-strong); }
+.btn--secondary:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+.btn--sm { min-height: 44px; padding: 8px 18px; font-size: 16px; }
+.btn--block { width: 100%; }
+
+/* Loaders */
+.spinner { display: inline-block; flex: none; width: 1em; height: 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; vertical-align: -.125em; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }
+.linkload { position: fixed; inset: calc(12px + env(safe-area-inset-top)) 0 auto; margin: 0 auto; width: fit-content; height: fit-content; display: flex; align-items: center; gap: 10px; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--ivory); color: #000; font: 500 16px/1.2 var(--font-text); pointer-events: none; animation: linkload-in .2s .12s both; }
+@keyframes linkload-in { from { opacity: 0; } }
+
+/* Ajout à l'écran d'accueil */
+.install { display: grid; gap: 10px; padding: 16px; border-radius: var(--r-lg); background: var(--p-surface); }
+.install strong, .install p { margin: 0; }
+.install__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.install__close { flex: none; width: 44px; height: 44px; margin: -8px -10px -8px 0; border: 0; background: none; color: inherit; font-size: 28px; line-height: 1; cursor: pointer; }
+.install ol { margin: 0; padding-left: 22px; display: grid; gap: 4px; list-style: decimal; }
+.install .btn { justify-self: start; }
+/* Au-dessus des barres du bas (réservation sur l'accueil, onglets dans l'application). */
+.install--popup { position: fixed; z-index: 45; left: 12px; right: 12px; bottom: calc(88px + env(safe-area-inset-bottom)); max-width: 440px; max-height: 60dvh; overflow-y: auto; margin: 0 auto; border: 1px solid var(--line-strong); }
