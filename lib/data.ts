@@ -40,7 +40,7 @@ export const MACHINES: KnownMachine[] = [
   { id: "hp-thermique", name: "Nettoyeur haute pression thermique", price: 50, family: "exterieur", use: "Moteur à essence : il se passe de prise électrique.", img: "/machines/hp-thermique.webp", alt: "Nettoyeur haute pression à moteur thermique sur deux roues" },
   { id: "hp-electrique", name: "Nettoyeur haute pression électrique 150 bars", price: 40, family: "exterieur", use: "À brancher sur une prise.", img: "/machines/hp-electrique.webp", alt: "Nettoyeur haute pression électrique gris avec sa lance" },
   { id: "sc4", name: "Nettoyeur vapeur Kärcher SC4", price: 30, family: "vapeur", use: "Pour les sols, les joints, la cuisine et la salle de bains.", img: "/machines/sc4.webp", alt: "Nettoyeur vapeur jaune Kärcher SC4 avec son balai" },
-  { id: "defonceuse", name: "Défonceuse", price: 40, family: "bois", use: "Rainures, moulures et bords arrondis.", img: null, alt: "" },
+  { id: "defonceuse", name: "Défonceuse", price: 40, family: "bois", use: "Rainures, moulures et bords arrondis.", img: "/machines/defonceuse.webp", alt: "Défonceuse DeWalt jaune avec sa base plongeante" },
 ];
 
 /** `families` : les machines avec lesquelles l'accessoire est proposé ; `only` : une seule machine. */
